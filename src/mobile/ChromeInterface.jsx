@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Shield, MoreVertical, Share2, Bookmark, Star, Download, Printer, Info } from "lucide-react";
 import LoanWeb from "../LoanWeb";
-import { addEvent, updateJourney, getActiveId, EVENT_TYPES } from "../journey/JourneyStore.js";
+import { addEvent, updateJourney, getActiveId, getActiveJourney, EVENT_TYPES } from "../journey/JourneyStore.js";
 
 const chromeStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@300;400;500&display=swap');
@@ -486,12 +486,13 @@ function PageMenu({ onClose, onFind }) {
 /* ── Main Chrome Interface ── */
 export default function ChromeInterface({ onBack, resumeContext, fromChannel }) {
   const time = useTime();
-  const [currentPage, setCurrentPage] = useState("home");
+  const _initialPage = getActiveJourney()?.currentStep || "home";
+  const [currentPage, setCurrentPage] = useState(_initialPage);
   const [isLoading, setIsLoading] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [findOpen, setFindOpen] = useState(false);
   const [tabs, setTabs] = useState(DEFAULT_TABS);
-  const [navHistory, setNavHistory] = useState(["home"]);
+  const [navHistory, setNavHistory] = useState([_initialPage]);
   const [navIndex, setNavIndex] = useState(0);
   const contentRef = useRef(null);
   const loadingTimer = useRef(null);

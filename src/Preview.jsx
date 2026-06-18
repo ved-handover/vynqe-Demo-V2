@@ -7,6 +7,7 @@ import { Squircle } from "@squircle-js/react";
 import LoanWeb from "./mobile/HomeScreen";
 import { getActiveJourney } from "./journey/JourneyStore.js";
 import { buildIntervention } from "./journey/InterventionEngine.js";
+import MissionControl from "./MissionControl.jsx";
 
 /* ── Sidebar ── */
 function Sidebar() {
@@ -436,7 +437,9 @@ export default function Preview() {
       <div className="w-full lg:flex-none lg:w-1/4 h-[640px] sm:h-[760px] lg:h-full overflow-y-auto bg-gradient-to-br from-blue-50 via-violet-50 to-indigo-100">
         <LoanWeb injectMessage={intervention?.message || null} />
       </div>
-      <Dashboard interventionStatus={interventionStatus} onTriggerAssist={triggerAssist} />
+      <div className="w-full lg:flex-none lg:w-3/4 lg:h-full overflow-y-auto">
+        <MissionControl interventionStatus={interventionStatus} onTriggerAssist={triggerAssist} />
+      </div>
     </div>
   );
 }
