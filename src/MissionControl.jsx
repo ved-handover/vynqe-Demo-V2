@@ -432,7 +432,7 @@ export default function MissionControl({ interventionStatus, onTriggerAssist }) 
   }, [refresh]);
 
   return (
-    <div className="w-full lg:flex-none lg:w-3/4 flex flex-col lg:flex-row gap-4 min-w-0 lg:h-full overflow-y-auto p-3 sm:p-4 lg:p-6 box-border">
+    <div className="w-full lg:flex-none  flex flex-col lg:flex-row gap-4 min-w-0 lg:h-full overflow-y-auto p-3 sm:p-4 lg:p-6 box-border">
       <Sidebar activePersonaId={activePersonaId} />
 
       <div className="flex-1 flex flex-col min-w-0">
