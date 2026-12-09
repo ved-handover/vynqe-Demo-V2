@@ -1,4 +1,5 @@
 # Vynqe Demo V2
+live url : https://vynqe-demo-v2.vercel.app/
 
 Vynqe Demo V2 is an interactive, front-end prototype for demonstrating **decision continuity across a customer journey**. It pairs a simulated SwiftLoan application on a phone with a Mission Control dashboard that observes journey activity, interprets behavioral signals, and can prepare an assistance message.
 
